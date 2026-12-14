@@ -55,3 +55,7 @@ tools/      level validator and headless playthrough test
 ## Play online
 
 In the repository settings, open Pages and publish from the `main` branch, root folder. The game is static, so it needs nothing else.
+
+## Documentation
+
+See [`docs/`](docs/README.md) for the puzzle rules, scoring, level format and per-chapter design notes.
