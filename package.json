@@ -1,0 +1,13 @@
+{
+  "name": "chronicle-planimeter",
+  "version": "1.0.0",
+  "description": "A 10-chapter 2D platformer/puzzle game with a parchment-seal planimeter mechanic",
+  "private": true,
+  "scripts": {
+    "validate": "node tools/validate.js",
+    "test": "node tools/play.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}
