@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronicle Planimeter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="hud-block hud-left">
+      <div id="hearts" aria-label="Lives"></div>
+      <div class="inkrow">
+        <span class="lbl">INK</span>
+        <div class="inkbar"><div id="inkfill"></div></div>
+        <span id="inkpct">100%</span>
+      </div>
+    </div>
+    <div class="hud-block hud-mid">
+      <div id="hud-level">Level 1</div>
+      <div id="hud-timer">03:00</div>
+    </div>
+    <div class="hud-block hud-right">
+      <div class="stat" title="Golden stars"><span class="ico gold">&#9733;</span><span id="hud-stars">0/0</span></div>
+      <div class="stat" title="Seals activated"><span class="ico red">&#10022;</span><span id="hud-seals">0/0</span></div>
+      <div class="stat score" title="Score"><span id="hud-score">0</span></div>
+      <button class="hbtn" id="btn-pause" type="button">&#10074;&#10074; Pause</button>
+      <button class="hbtn" id="btn-hrestart" type="button">&#8635; Restart</button>
+      <button class="hbtn" id="btn-sound" type="button">&#9835; On</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="banner"><div class="b-small" id="banner-small"></div><div class="b-big" id="banner-big"></div></div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <section class="screen active" id="screen-menu">
+    <div class="title-wrap">
+      <div class="eyebrow">&#10022; An Illuminated Platformer of Seals &amp; Ink &#10022;</div>
+      <h1 class="title">Chronicle<br>Planimeter</h1>
+      <div class="rule"><span></span><i>&#10070;</i><span></span></div>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn primary" id="btn-start" type="button">Start Game</button>
+      <button class="btn" id="btn-continue" type="button" style="display:none">Continue</button>
+      <button class="btn" id="btn-levels" type="button">Level Select</button>
+      <button class="btn" id="btn-help" type="button">How to Play</button>
+      <button class="btn small" id="btn-menu-sound" type="button">Sound: On</button>
+    </div>
+    <div class="menu-foot" id="menu-best">Best score: 0</div>
+  </section>
+
+  <!-- ============ LEVEL SELECT ============ -->
+  <section class="screen" id="screen-levels">
+    <h2 class="panel-title">Choose a Chapter</h2>
+    <div class="subtitle" id="overall-pct"></div>
+    <div class="level-cards" id="level-cards"></div>
+    <button class="btn" id="btn-levels-back" type="button">&larr; Back</button>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section class="screen" id="screen-help">
+    <h2 class="panel-title">How to Play</h2>
+    <div class="parchment help">
+      <div class="help-cols">
+        <div>
+          <h3>Controls</h3>
+          <table>
+            <tr><td><kbd>A</kbd> <kbd>&larr;</kbd></td><td>Move left</td></tr>
+            <tr><td><kbd>D</kbd> <kbd>&rarr;</kbd></td><td>Move right</td></tr>
+            <tr><td><kbd>W</kbd> <kbd>&uarr;</kbd> <kbd>Space</kbd></td><td>Jump (press again in mid-air to double-jump)</td></tr>
+            <tr><td><kbd>E</kbd></td><td>Interact with a seal lectern</td></tr>
+            <tr><td>Mouse</td><td>Hold &amp; drag to trace a boundary</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Clear your trace (in a puzzle)</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Pause / leave a puzzle</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Toggle sound</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>The Parchment-Seal Planimeter</h3>
+          <p>Stand at a seal lectern and press <kbd>E</kbd>. A magical grid unfolds. <b>Trace a closed loop</b> around the glowing territory with the mouse &mdash; the planimeter dial measures the area you enclose.</p>
+          <p>Cover (nearly) every cell of the territory without spilling far outside it. Finish the loop near where you began, then release to stamp the seal.</p>
+          <p><b>Fading ink:</b> the ink meter drains over time and the glowing hints fade with it. Failed traces cost ink. If it runs dry you lose a life. Collect <b>ink vials</b> to refill it.</p>
+          <p>Activate every seal, then enter the <b>blue portal</b> before the timer runs out. You have 3 lives.</p>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="btn-help-back" type="button">&larr; Back</button>
+  </section>
+
+  <!-- ============ PAUSE ============ -->
+  <section class="screen" id="screen-pause">
+    <h2 class="panel-title">Paused</h2>
+    <div class="menu-buttons">
+      <button class="btn primary" id="btn-resume" type="button">Resume</button>
+      <button class="btn" id="btn-pause-restart" type="button">Restart Level</button>
+      <button class="btn" id="btn-pause-menu" type="button">Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL COMPLETE ============ -->
+  <section class="screen" id="screen-complete">
+    <h2 class="panel-title">Seal Complete</h2>
+    <div class="subtitle" id="complete-name"></div>
+    <div class="parchment stats" id="complete-stats"></div>
+    <div class="menu-buttons row">
+      <button class="btn primary" id="btn-next" type="button">Next Chapter</button>
+      <button class="btn" id="btn-complete-replay" type="button">Replay</button>
+      <button class="btn" id="btn-complete-menu" type="button">Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ============ VICTORY ============ -->
+  <section class="screen" id="screen-victory">
+    <div class="eyebrow">&#10022; The Chronicle is Restored &#10022;</div>
+    <h2 class="panel-title big">Victory!</h2>
+    <div class="subtitle">The fading ink is bound once more and the manuscript shines anew.</div>
+    <div class="parchment stats" id="victory-stats"></div>
+    <div class="menu-buttons row">
+      <button class="btn primary" id="btn-victory-again" type="button">Play Again</button>
+      <button class="btn" id="btn-victory-menu" type="button">Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section class="screen" id="screen-gameover">
+    <h2 class="panel-title bad">Game Over</h2>
+    <div class="subtitle" id="gameover-reason">The ink has faded...</div>
+    <div class="parchment stats" id="gameover-stats"></div>
+    <div class="menu-buttons row">
+      <button class="btn primary" id="btn-retry" type="button">Try Again</button>
+      <button class="btn" id="btn-gameover-menu" type="button">Main Menu</button>
+    </div>
+  </section>
+</div>
+<script src="themes.js"></script>
+<script src="levels3.js"></script>
+<script src="levels6.js"></script>
+<script src="levels9.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
