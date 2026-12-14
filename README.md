@@ -42,3 +42,12 @@ Each chapter has its own background, palette, music and ambient sound effects.
 ## Progress and scoring
 
 Finishing a chapter unlocks the next. Progress (unlocked chapters, best stars, completion %) is saved in your browser. Ratings: 1 star for finishing, 2 for collecting 70% of the golden stars, 3 for that plus 20% of the time left and 2+ lives. Score: stars +100, vials +50, stomped blobs +50, sealed territories +250, completed seals +250, time bonus 10/second and lives bonus 250/life.
+
+## Project structure
+
+```
+index.html  style.css  game.js  themes.js
+levels3.js  levels6.js  levels9.js
+docs/       design notes for every chapter, rules and architecture
+tools/      level validator and headless playthrough test
+```
