@@ -51,3 +51,7 @@ levels3.js  levels6.js  levels9.js
 docs/       design notes for every chapter, rules and architecture
 tools/      level validator and headless playthrough test
 ```
+
+## Play online
+
+In the repository settings, open Pages and publish from the `main` branch, root folder. The game is static, so it needs nothing else.
